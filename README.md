@@ -1,23 +1,54 @@
-# NetSim Lab Desktop
+# NetSim Lab Desktop 8.6.0
 
-NetSim Lab 8.5.0 is a network simulator: drag router, switch, firewall, AP and host models onto the canvas, cable them, configure them through real-style CLIs (Cisco IOS, NX-OS, Juniper, MikroTik, pfSense, FortiOS, Windows, Linux, macOS), and watch every frame hop by hop. This package runs it in its own desktop window with no server and no internet.
+NetSim Lab is a network simulator. Drag routers, switches, firewalls, access points and computers onto the canvas, cable them together, and configure them with realistic command lines. Version 8.6.0 adds **Network Architect** mode: a design studio with budgets, VLANs and subnets, redundancy, link heat maps, failure tests, challenges and a free sandbox.
 
-## Download
+It runs in its own desktop window on your computer. It does not need a server or an account.
 
-Get the program from the [Releases](https://github.com/lildonny901/NetSim-Desktop/releases) page:
+## Downloads
 
-- [NetSim-Desktop.zip](https://github.com/lildonny901/NetSim-Desktop/releases/latest/download/NetSim-Desktop.zip)
+| System | Download |
+| --- | --- |
+| Linux (Kali, Debian, Ubuntu) | [NetSim-Desktop.zip](https://github.com/lildonny901/NetSim-Desktop/releases/download/v8.6.0/NetSim-Desktop.zip) and [install.sh](https://github.com/lildonny901/NetSim-Desktop/releases/download/v8.6.0/install.sh) |
+| Windows 10 and 11 | [NetSim-Desktop.zip](https://github.com/lildonny901/NetSim-Desktop/releases/download/v8.6.0/NetSim-Desktop.zip) and [install.ps1](https://github.com/lildonny901/NetSim-Desktop/releases/download/v8.6.0/install.ps1) |
+| Checksums | [SHA256SUMS](https://github.com/lildonny901/NetSim-Desktop/releases/download/v8.6.0/SHA256SUMS) |
 
-## Install and run
+## Install on Linux
 
-**Kali / Debian / Ubuntu (no sudo)**
-```bash
-cd ~/Downloads && unzip -o NetSim-Desktop.zip && cd NetSim-Desktop && ./install-kali.sh --run
-```
-Installs to ~/.local/share/netsim-lab/ and adds "NetSim Lab" to the app menu and the `netsim-lab` command. The first install downloads PySide6 + Qt WebEngine (about 300 MB). Uninstall: `./install-kali.sh --uninstall`.
+### The easy way
 
-**Windows** - unzip, then double-click `Install-NetSim.bat` (needs Python 3.9+).
+1. Open **Terminal**.
+2. Copy and paste this command and press **Enter**:
 
-Run without installing: Kali `./run-linux.sh`, Windows `run-windows.bat`. Update with `./update-kali.sh` (Windows: `Update-NetSim.bat`).
+       curl -fsSLo /tmp/netsim-install.sh https://github.com/lildonny901/NetSim-Desktop/releases/download/v8.6.0/install.sh && bash /tmp/netsim-install.sh
 
-The full instructions are also inside the download (README file).
+3. Wait until it says **NetSim Lab 8.6.0 is installed**.
+4. Open your app menu, search for **NetSim Lab**, and click it.
+
+The installer runs as your normal user. Do not start it with sudo. The first install may download the window engine (about 300 MB), so it needs the internet once.
+
+### From the downloaded ZIP
+
+1. Download **NetSim-Desktop.zip**.
+2. Open Terminal and run:
+
+       cd ~/Downloads
+       unzip -o NetSim-Desktop.zip
+       cd NetSim-Desktop
+       ./install-kali.sh --run
+
+## Install on Windows
+
+1. Download **NetSim-Desktop.zip** and **install.ps1** into the same folder, such as Downloads.
+2. Right-click **install.ps1** and choose **Run with PowerShell**. If Windows blocks it, open PowerShell in that folder and run:
+
+       powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+3. When it finishes, open the **Start** menu, type **NetSim Lab**, and press **Enter**.
+
+Windows needs Python 3.9 or newer. If the installer says Python is missing, install it from https://www.python.org/downloads/ and run the installer again.
+
+Or unzip **NetSim-Desktop.zip**, open the **NetSim-Desktop** folder, and double-click **Install-NetSim.bat**.
+
+## Update
+
+If an older NetSim Lab is already installed, run the same installer again. It updates the program and keeps your saved networks.
